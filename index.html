@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+  <link href="./src/output.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+
+  <title>Rock Paper Scissors</title>
+</head>
+
+<body class="bg-pink-100 font-sans">
+
+  <!-- HEADER -->
+  <div class="w-full h-32">
+    <h1 class="text-4xl md:text-6xl font-black flex gap-5 justify-center py-4">
+      <span class="text-blue-500">ROCK</span>
+      <span class="text-green-400">PAPER</span>
+      <span class="text-red-400">SCISSORS</span>
+    </h1>
+
+    <h2 class="text-2xl font-black flex justify-center py-1">
+      ⭐ Best of 5 - First to 3 wins! ⭐
+    </h2>
+  </div>
+
+  <!-- MAIN GRID -->
+  <div class="grid place-items-center grid-cols-3 gap-3 md:grid md:grid-cols-3 md:gap-3 md:place-items-center">
+
+    <!-- YOU SCORE -->
+    <div class="md:w-50 w-30 md:h-40 h-30 md:order-1 order-2">
+      <div class="md:w-50 w-30 md:h-40 h-30 bg-gray-200 rounded-3xl border-gray-300 border-4 flex flex-col justify-evenly items-center p-6 md:text-4xl text-2xl font-bold md:font-black">
+        <h1 class="text-blue-500">YOU:</h1>
+        <h1 class="text-gray-950">0</h1>
+      </div>
+    </div>
+
+    <!-- ROUND INDICATORS -->
+    <div class="hidden md:block md:order-2">
+      <ul class="flex text-3xl text-white justify-evenly gap-10 p-10 font-bold">
+        <li class="bg-gray-700 rounded-full w-12 h-12 flex items-center justify-center">1</li>
+        <li class="bg-gray-700 rounded-full w-12 h-12 flex items-center justify-center">2</li>
+        <li class="bg-gray-700 rounded-full w-12 h-12 flex items-center justify-center">3</li>
+        <li class="bg-gray-700 rounded-full w-12 h-12 flex items-center justify-center">4</li>
+        <li class="bg-gray-700 rounded-full w-12 h-12 flex items-center justify-center">5</li>
+      </ul>
+    </div>
+
+    <!-- COMPUTER SCORE -->
+    <div class="md:order-3 md:w-50 w-30 md:h-40 h-30 order-4">
+      <div class="md:w-50 w-30 md:h-40 h-30 bg-gray-200 rounded-3xl border-gray-300 border-4 flex flex-col justify-evenly items-center p-6 md:text-3xl text-xl font-bold md:font-black">
+        <h1 class="text-red-400">COMPUTER:</h1>
+        <h1 class="text-gray-950">0</h1>
+      </div>
+    </div>
+
+    <!-- CHOICES -->
+    <div class="md:order-4 order-3 md:col-span-2 col-span-1">
+      <div class="flex flex-col items-center">
+        <h1 class="bg-gray-700 py-2 px-5 rounded-b-3xl text-white font-bold">
+          CHOOSE YOUR MOVE
+        </h1>
+
+        <div class="md:flex md:flex-row mt-5 gap-6 md:gap-16">
+
+          <div class="mb-4 w-30 h-30 md:w-60 md:h-60 border-4 rounded-4xl bg-blue-100 border-blue-200 flex justify-center items-center cursor-pointer hover:scale-105 transition duration-300">
+            <i class="fa-solid fa-hand-back-fist md:text-8xl text-4xl text-blue-400"></i>
+          </div>
+
+          <div class="mb-4 w-30 h-30 md:w-60 md:h-60 border-4 rounded-4xl bg-green-200 border-green-400 flex justify-center items-center cursor-pointer hover:scale-105 transition duration-300">
+            <i class="fa-solid fa-hand md:text-8xl text-4xl text-green-400"></i>
+          </div>
+
+          <div class="mb-4 w-30 h-30 md:w-60 md:h-60 border-4 rounded-4xl bg-red-100 border-red-200 flex justify-center items-center cursor-pointer hover:scale-105 transition duration-300">
+            <i class="fa-solid fa-hand-scissors md:text-8xl text-4xl text-red-400"></i>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- RULES -->
+    <div class="md:order-5 order-1 col-span-3 md:col-span-1">
+      <div class="flex flex-col items-center justify-center text-center gap-3">
+        <h1 class="bg-gray-700 py-2 px-5 rounded-b-3xl text-white font-bold">
+          GAME RULES
+        </h1>
+
+        <div class="font-bold flex flex-col gap-3 text-2xl">
+          <h2>
+            <span class="text-blue-500">Rock</span>
+            beats
+            <span class="text-red-400">Scissors</span>
+          </h2>
+
+          <h2>
+            <span class="text-red-400">Scissors</span>
+            beats
+            <span class="text-green-400">Paper</span>
+          </h2>
+
+          <h2>
+            <span class="text-green-400">Paper</span>
+            beats
+            <span class="text-blue-500">Rock</span>
+          </h2>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer grid md:grid-cols-[70%_auto] grid-cols-1 gap-5 h-70">
+
+    <!-- RESULT SECTION -->
+    <div class="result-section flex flex-col justify-center items-center">
+      <div class="bg-gray-700 py-2 px-5 rounded-b-3xl text-white font-bold">
+        CURRENT ROUND RESULTS
+      </div>
+
+      <div class="flex justify-center gap-6 mt-4">
+
+        <!-- YOUR CHOICE -->
+        <div class="mb-4 w-30 h-30 md:w-60 md:h-60 border-4 rounded-4xl bg-blue-100 border-blue-200 flex flex-col justify-evenly items-center">
+          <h1 class="md:text-3xl text-xl text-blue-400 font-bold">
+            YOUR CHOICE
+          </h1>
+          <h2 class="bg-blue-400 rounded-full md:w-20 md:h-20 w-10 h-10 flex items-center justify-center md:text-3xl text-xl text-blue-200 font-bold">
+            ?
+          </h2>
+        </div>
+
+        <!-- RESULT -->
+        <div class="mb-4 w-30 h-30 md:w-60 md:h-60 border-4 rounded-4xl bg-green-200 border-green-400 flex flex-col justify-evenly items-center">
+          <h1 class="md:text-3xl text-xl text-green-400 font-bold">
+            RESULT
+          </h1>
+          <h2 class="text-3xl text-green-600 font-bold"></h2>
+        </div>
+
+        <!-- CPU CHOICE -->
+        <div class="mb-4 w-30 h-30 md:w-60 md:h-60 border-4 rounded-4xl bg-red-100 border-red-200 flex flex-col justify-evenly items-center">
+          <h1 class="md:text-3xl text-xl text-red-400 font-bold">
+            CPU CHOICE
+          </h1>
+          <h2 class="bg-red-400 rounded-full md:w-20 md:h-20 w-10 h-10 flex items-center justify-center md:text-3xl text-xl text-red-200 font-bold">
+            ?
+          </h2>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- BUTTONS -->
+    <div class="flex flex-col justify-center items-center">
+      <button class="mb-2 inline-block rounded-xl border border-blue-400 bg-blue-400 px-12 py-3 text-2xl font-bold text-blue-100 hover:bg-transparent hover:text-blue-400 transition duration-300">
+        NEW GAME
+      </button>
+
+      <button class="mb-2 inline-block rounded-xl border border-blue-400 bg-blue-400 px-12 py-3 text-2xl font-bold text-blue-100 hover:bg-transparent hover:text-blue-400 transition duration-300">
+        RESET GAME
+      </button>
+    </div>
+
+  </div>
+
+</body>
+</html>
